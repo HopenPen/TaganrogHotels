@@ -32,6 +32,11 @@ async function navigate() {
 onMounted(async () => {
   window.addEventListener('hashchange', navigate)
   try { session.user = await request('/auth/me') } catch { session.user = null }
+  try {
+    if (!catalog.hotels.length && page.value !== 'catalog') catalog.hotels = await request('/hotels')
+    catalog.landmarks = await request('/landmarks')
+    session.landmark ??= catalog.landmarks[0]?.id ?? null
+  } catch (failure) { error.value = failure.message }
 })
 onUnmounted(() => window.removeEventListener('hashchange', navigate))
 </script>

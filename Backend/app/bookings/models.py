@@ -14,7 +14,6 @@ from sqlalchemy import (
     Integer,
     Numeric,
     Text,
-    UniqueConstraint,
     func,
     text,
 )
@@ -121,56 +120,3 @@ class RoomOccupancy(IdentityModel, Base):
     room: Mapped["Room"] = relationship(back_populates="occupancies")
     booking: Mapped[Booking | None] = relationship(back_populates="occupancy")
     closure: Mapped["RoomClosure | None"] = relationship(back_populates="occupancy")
-
-
-# Storage mappings from the supplied schema; payment processing is intentionally absent.
-class Payment(IdentityModel, Base):
-    __tablename__ = "payments"
-    __table_args__ = (
-        UniqueConstraint("provider", "provider_reference"),
-        CheckConstraint("amount>=0"),
-        CheckConstraint("currency='RUB'"),
-        CheckConstraint("status IN ('pending','succeeded','failed')"),
-        CheckConstraint("(status='succeeded')=(paid_at IS NOT NULL)"),
-        Index("payments_booking_idx", "booking_id"),
-    )
-    booking_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("hotel.bookings.id", ondelete="RESTRICT")
-    )
-    provider: Mapped[str] = mapped_column(Text)
-    provider_reference: Mapped[str] = mapped_column(Text)
-    amount: Mapped[Decimal] = mapped_column(Numeric(14, 2))
-    currency: Mapped[str] = mapped_column(CHAR(3), server_default=text("'RUB'"))
-    status: Mapped[str] = mapped_column(Text, server_default=text("'pending'"))
-    paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    booking: Mapped[Booking] = relationship()
-
-
-class PaymentEvent(Base):
-    __tablename__ = "payment_events"
-    __table_args__ = (Index("payment_events_payment_idx", "payment_id"),)
-    provider: Mapped[str] = mapped_column(Text, primary_key=True)
-    event_id: Mapped[str] = mapped_column(Text, primary_key=True)
-    payment_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("hotel.payments.id", ondelete="RESTRICT")
-    )
-    received_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.clock_timestamp()
-    )
-    payment: Mapped[Payment] = relationship()
-
-
-class Refund(IdentityModel, Base):
-    __tablename__ = "refunds"
-    __table_args__ = (
-        CheckConstraint("amount>=0"),
-        CheckConstraint("status IN ('pending','succeeded','failed')"),
-        CheckConstraint("(status='succeeded')=(completed_at IS NOT NULL)"),
-    )
-    payment_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("hotel.payments.id", ondelete="RESTRICT"), unique=True
-    )
-    amount: Mapped[Decimal] = mapped_column(Numeric(14, 2))
-    status: Mapped[str] = mapped_column(Text, server_default=text("'pending'"))
-    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    payment: Mapped[Payment] = relationship()

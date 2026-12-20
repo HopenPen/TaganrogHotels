@@ -3,7 +3,7 @@ import { reactive, ref, watch } from 'vue'
 import { session } from './store.js'
 
 const emit = defineEmits(['search'])
-const today = new Date().toLocaleDateString('en-CA')
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow' }).format(new Date())
 const draft = reactive({ ...session.trip })
 const error = ref('')
 watch(() => session.trip, trip => Object.assign(draft, trip), { deep: true })

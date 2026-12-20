@@ -1,0 +1,96 @@
+name: taganrog-hotels
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "5m"
+    max-file: "3"
+
+x-backend: &backend
+  image: taganrog-hotels-api:latest
+  build:
+    context: .
+    dockerfile: Backend/Dockerfile
+  logging: *logging
+  init: true
+
+services:
+  db:
+    image: postgres:17-alpine3.22
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: taganrog_hotels
+      POSTGRES_USER: th_owner
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      TZ: Europe/Moscow
+    command: ["postgres", "-c", "max_connections=60", "-c", "shared_buffers=128MB"]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U th_owner -d taganrog_hotels"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 768m
+    logging: *logging
+
+  migrate:
+    <<: *backend
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://th_owner:${DB_PASSWORD}@db:5432/taganrog_hotels
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+      SEED_DEMO: ${SEED_DEMO:-false}
+    command: ["python", "-m", "app.bootstrap"]
+
+  api:
+    <<: *backend
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql+psycopg://th_app:${APP_DB_PASSWORD}@db:5432/taganrog_hotels
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?Set PUBLIC_BASE_URL}
+      ROOT_PATH: /api
+      CORS_ORIGINS: '["${PUBLIC_BASE_URL}"]'
+      COOKIE_SECURE: "true"
+      YOOKASSA_SHOP_ID: ${YOOKASSA_SHOP_ID:-}
+      YOOKASSA_SECRET_KEY: ${YOOKASSA_SECRET_KEY:-}
+      YOOKASSA_TEST_MODE: ${YOOKASSA_TEST_MODE:-true}
+      PG_BIN: /usr/bin
+    volumes:
+      - app_storage:/app/storage
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    mem_limit: 768m
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: taganrog-hotels-web:latest
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - ./acme:/var/www/acme:ro
+    logging: *logging
+    mem_limit: 128m
+
+volumes:
+  postgres_data:
+  app_storage:

@@ -16,7 +16,7 @@ const priorities = [{ id: 'price', name: 'Низкая цена' }, { id: 'parki
 const money = value => new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(value)
 const yesNo = value => value == null ? 'Нет данных' : value ? 'Есть' : 'Нет'
 const rooms = hotel => hotel.rooms.filter(room => !room.archived && room.capacity >= session.trip.guests)
-const chosenRoom = hotel => rooms(hotel).find(room => room.id === session.choices[hotel.id]) || rooms(hotel)[0]
+const chosenRoom = hotel => rooms(hotel).find(room => room.id === (session.choices[hotel.id] || offer(hotel)?.offerId)) || rooms(hotel)[0]
 const offer = hotel => result.value?.offers?.find(item => item.hotelId === hotel.id)
 
 // Здесь только отображение значений. Доступность, итоговые цены и пояснения возвращает сервер.

@@ -1,6 +1,7 @@
 <script setup>
 import { computed, reactive, ref, watch, onMounted } from 'vue'
 import SearchForm from './SearchForm.vue'
+import PaymentPanel from './PaymentPanel.vue'
 import { catalog, session } from './store.js'
 import { request } from './api.js'
 
@@ -13,6 +14,7 @@ const booking = ref(null)
 const confirmed = ref(false)
 const error = ref('')
 const busy = ref(false)
+let requestId = null
 let quoteRequest = 0
 const money = value => new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(value)
 const day = value => value ? new Date(`${value}T12:00:00`).toLocaleDateString('ru-RU') : 'Не выбрано'
@@ -26,6 +28,7 @@ onMounted(async () => {
     else catalog.hotels[index] = data.hotel
   } catch (failure) { error.value = failure.message }
 })
+function openAccount() { location.hash = 'account' }
 async function checkConditions() {
   const id = ++quoteRequest
   quote.value = null; confirmed.value = false; error.value = ''
@@ -33,7 +36,7 @@ async function checkConditions() {
   busy.value = true
   try {
     const data = await request('/bookings/quote', 'POST', { roomId: props.roomId, trip: session.trip })
-    if (id === quoteRequest) quote.value = data
+    if (id === quoteRequest) { quote.value = data; requestId = crypto.randomUUID() }
   } catch (failure) { if (id === quoteRequest) error.value = failure.message }
   finally { if (id === quoteRequest) busy.value = false }
 }
@@ -41,8 +44,14 @@ async function submit() {
   if (!quote.value || !confirmed.value || busy.value) return
   busy.value = true; error.value = ''
   try {
-    booking.value = await request('/bookings', 'POST', { quoteId: quote.value.id, contact })
-  } catch (failure) { error.value = failure.message; quote.value = null; confirmed.value = false }
+    const q = quote.value
+    booking.value = await request('/bookings', 'POST', { requestId, roomId: q.roomId, tariffId: q.tariffId,
+      trip: q.trip, acceptedPrice: q.total, acceptedTerms: q.terms, acceptedMealPlan: q.mealPlan,
+      acceptedCancelHours: q.cancelHours, contact })
+  } catch (failure) {
+    error.value = failure.message
+    if (failure.status === 409) { quote.value = null; confirmed.value = false }
+  }
   finally { busy.value = false }
 }
 </script>
@@ -50,7 +59,7 @@ async function submit() {
 <template>
   <section class="page-intro"><a href="#catalog">Каталог гостиниц</a><h1>Оформление бронирования</h1><p class="muted">Проверьте условия и контактные данные перед подтверждением.</p></section>
   <p v-if="error" class="error-text" role="alert">{{ error }}</p>
-  <div v-if="booking" class="panel confirmation"><h2>Бронь {{ booking.id }} создана</h2><p>Статус: {{ booking.status }}. Срок оплаты: {{ booking.expiresAt }}.</p><a class="button" href="#account">Мои бронирования</a></div>
+  <div v-if="booking" class="panel confirmation"><h2>Бронь {{ booking.id }} создана</h2><p>Номер удерживается до {{ new Date(booking.expiresAt).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' }) }} (Москва). Для подтверждения брони завершите оплату до истечения удержания.</p><PaymentPanel :booking-id="booking.id" :status="booking.status" @changed="openAccount" /><a class="button" href="#account">Мои бронирования</a></div>
   <div v-else-if="!room || hotel.archived" class="panel empty"><h2>Номер не найден</h2><a href="#catalog">Выбрать другой номер</a></div>
   <template v-else>
     <SearchForm />
@@ -65,7 +74,7 @@ async function submit() {
         <button type="submit" :disabled="!confirmed || !quote || busy">{{ busy ? 'Подождите…' : 'Создать бронирование' }}</button>
       </form>
       <section v-else class="panel"><h2>Для бронирования нужен вход клиентом</h2><p>Выбранный номер и параметры поездки сохранятся при переходе ко входу.</p><a class="button" href="#account" @click="session.pendingRoom = roomId">Войти или зарегистрироваться</a></section>
-      <aside class="panel booking-summary"><img :src="hotel.image" alt="Иллюстрация гостиницы" /><h2>{{ hotel.name }}</h2><p class="muted">{{ hotel.address }}</p><h3>{{ room.name }} · {{ room.area }} м²</h3><p>{{ room.bed }} · до {{ room.capacity }} гостей</p><dl class="summary-list"><dt>Заезд</dt><dd>{{ day(session.trip.checkIn) }}</dd><dt>Выезд</dt><dd>{{ day(session.trip.checkOut) }}</dd><dt>Гости</dt><dd>{{ session.trip.guests }}</dd><dt>Тариф</dt><dd>{{ room.tariff }}</dd><dt>Питание</dt><dd>{{ room.breakfast ? 'Завтрак включён' : 'Без питания' }}</dd><dt>Отмена</dt><dd>{{ room.cancel ? 'Бесплатно до дня заезда' : 'Без бесплатной отмены' }}</dd></dl><p>Цена в каталоге: {{ money(room.price) }} / ночь</p><p class="small muted">Доступность, итоговую стоимость и актуальные условия возвращает сервер.</p></aside>
+      <aside class="panel booking-summary"><img :src="hotel.image" alt="Иллюстрация гостиницы" /><h2>{{ hotel.name }}</h2><p class="muted">{{ hotel.address }}</p><h3>{{ room.name }} · {{ room.area }} м²</h3><p>{{ room.bed }} · до {{ room.capacity }} гостей</p><dl class="summary-list"><dt>Заезд</dt><dd>{{ day(session.trip.checkIn) }}</dd><dt>Выезд</dt><dd>{{ day(session.trip.checkOut) }}</dd><dt>Гости</dt><dd>{{ session.trip.guests }}</dd><dt>Тариф</dt><dd>{{ room.tariff }}</dd><dt>Питание</dt><dd>{{ room.mealPlan }}</dd><dt>Отмена</dt><dd>За {{ room.cancelHours }} ч до дня заезда (Москва)</dd></dl><p>Цена в каталоге: {{ money(room.price) }} / ночь</p><p class="small muted">Доступность, итоговую стоимость и актуальные условия возвращает сервер.</p></aside>
     </div>
   </template>
 </template>

@@ -6,7 +6,7 @@ export async function request(path, method = 'GET', data) {
     response = await fetch(baseUrl + path, {
       method,
       credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'TaganrogHotels' },
       body: data === undefined ? undefined : JSON.stringify(data),
     })
   } catch {
@@ -14,6 +14,11 @@ export async function request(path, method = 'GET', data) {
   }
   if (response.status === 204) return null
   const result = await response.json().catch(() => null)
-  if (!response.ok) throw new Error(typeof result?.detail === 'string' ? result.detail : `Ошибка сервера: ${response.status}`)
+  if (!response.ok) {
+    const error = new Error(typeof result?.detail === 'string' ? result.detail : `Ошибка сервера: ${response.status}`)
+    error.status = response.status
+    if (result?.errors?.length) error.message += ': ' + result.errors.map(item => item.msg).join('; ')
+    throw error
+  }
   return result
 }

@@ -1,0 +1,21 @@
+# Managed temporary HTTP configuration for the educational deployment.
+# Copied to compose.override.yaml by start-http.sh; never edit the secret .env.
+services:
+  api:
+    environment:
+      PUBLIC_BASE_URL: ${HTTP_BASE_URL:-http://178.72.187.127}
+      CORS_ORIGINS: '["${HTTP_BASE_URL:-http://178.72.187.127}"]'
+      COOKIE_SECURE: "false"
+      YOOKASSA_SHOP_ID: ""
+      YOOKASSA_SECRET_KEY: ""
+  web:
+    ports: !override
+      - "80:80"
+    volumes: !override
+      - ./deploy/nginx-http.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./acme:/var/www/acme:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/nginx-health"]
+      interval: 15s
+      timeout: 3s
+      retries: 5

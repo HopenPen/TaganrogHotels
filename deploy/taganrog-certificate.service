@@ -1,0 +1,8 @@
+[Unit]
+Description=Renew Taganrog Hotels HTTPS certificate
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/taganrog-hotels/deploy/renew-certificate.sh

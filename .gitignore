@@ -1,0 +1,14 @@
+Backend/.venv/
+**/__pycache__/
+*.py[cod]
+.env
+.work/
+frontend/node_modules/
+frontend/dist/
+Backend/storage/
+*.log
+.ruff_cache/
+.secrets/
+*.tar.gz
+/compose.override.yaml
+/compose.http.disabled.yaml

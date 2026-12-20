@@ -1,5 +1,5 @@
 from functools import lru_cache
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -9,6 +9,11 @@ class Settings(BaseSettings):
     migration_database_url: str | None = None
     cors_origins: list[str] = ["http://127.0.0.1:5173", "http://localhost:5173"]
     cookie_secure: bool = False
+    public_base_url: str = "http://127.0.0.1:5173"
+    root_path: str = ""
+    yookassa_shop_id: str | None = None
+    yookassa_secret_key: SecretStr | None = None
+    yookassa_test_mode: bool = True
     session_hours: int = Field(default=12, ge=1, le=168)
     hold_sweep_seconds: int = Field(default=60, ge=5, le=60)
     smtp_host: str | None = None

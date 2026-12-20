@@ -1,0 +1,3 @@
+# Historical SQL checksums include their original bytes, including line endings.
+/Backend/migrations/*.sql -text
+/deploy/*.sh text eol=lf

@@ -1,5 +1,4 @@
 import { reactive } from 'vue'
-import { hotels, landmarks } from './data.js'
 
 // Только общие данные интерфейса. Пользователь приходит из FastAPI.
 export const session = reactive({
@@ -7,10 +6,9 @@ export const session = reactive({
   selected: [],
   choices: {},
   priorities: ['price', 'parking'],
-  landmark: 'stairs',
+  landmark: null,
   pendingRoom: null,
   trip: { checkIn: '', checkOut: '', guests: 2 },
 })
 
-// Статические примеры заменяются ответом сервера, но не изменяются формами.
-export const catalog = reactive({ hotels, landmarks, demo: true })
+export const catalog = reactive({ hotels: [], landmarks: [], demo: false })

@@ -3,7 +3,8 @@
 from app.admin.models import AuditEvent, StaffHotel
 from app.auth.models import Account, AuthRateLimit, AuthSession, Client
 from app.backups.models import BackupRun
-from app.bookings.models import Booking, Payment, PaymentEvent, Refund, RoomOccupancy
+from app.bookings.models import Booking, RoomOccupancy
+from app.payments.models import Payment, PaymentEvent, Refund
 from app.catalog.models import (
     Feature,
     Hotel,
@@ -15,14 +16,13 @@ from app.catalog.models import (
     Tariff,
 )
 from app.comparison.models import ComparisonRule, Landmark
-from app.core.models import Base, SchemaMigration
+from app.core.models import Base
 from app.notifications.models import OutboxEvent
 from app.reports.models import DailyRevenue
 from app.staff.models import RoomClosure
 
 __all__ = [
     "Base",
-    "SchemaMigration",
     "Account",
     "AuthRateLimit",
     "AuthSession",
