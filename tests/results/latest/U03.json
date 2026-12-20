@@ -1,0 +1,10 @@
+{
+  "id": "U03",
+  "procedure": "test_application.UnitTests.test_u03_comparison_selection",
+  "title": "U03 Границы 2/5 гостиниц, дубли, неверные ID и приоритеты.",
+  "started": "2026-12-21T00:27:30.570+03:00",
+  "finished": "2026-12-21T00:27:30.570+03:00",
+  "seconds": 0.0006,
+  "status": "passed",
+  "details": []
+}

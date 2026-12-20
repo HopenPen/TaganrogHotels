@@ -1,0 +1,10 @@
+{
+  "id": "U01",
+  "procedure": "test_application.UnitTests.test_u01_trip_boundaries",
+  "title": "U01 Допустимые границы поездки: сегодня, 1/366 ночей, 1/100 гостей.",
+  "started": "2026-12-21T00:27:30.569+03:00",
+  "finished": "2026-12-21T00:27:30.569+03:00",
+  "seconds": 0.0003,
+  "status": "passed",
+  "details": []
+}

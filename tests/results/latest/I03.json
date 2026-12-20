@@ -1,0 +1,10 @@
+{
+  "id": "I03",
+  "procedure": "test_application.IntegrationTests.test_i03_catalog_filters",
+  "title": "I03 Фильтры поиска, точная граница цены и пустая выдача.",
+  "started": "2026-12-21T00:27:20.204+03:00",
+  "finished": "2026-12-21T00:27:20.751+03:00",
+  "seconds": 0.5468,
+  "status": "passed",
+  "details": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "I05",
+  "procedure": "test_application.IntegrationTests.test_i05_quote_invalid",
+  "title": "I05 Котировка отклоняет лишнего гостя, неверные даты и ID.",
+  "started": "2026-12-21T00:27:21.397+03:00",
+  "finished": "2026-12-21T00:27:21.889+03:00",
+  "seconds": 0.4927,
+  "status": "passed",
+  "details": []
+}

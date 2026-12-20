@@ -1,0 +1,10 @@
+{
+  "id": "I01",
+  "procedure": "test_application.IntegrationTests.test_i01_auth_lifecycle",
+  "title": "I01 Регистрация, вход, профиль, выход и прекращение сессии.",
+  "started": "2026-12-21T00:27:18.334+03:00",
+  "finished": "2026-12-21T00:27:19.353+03:00",
+  "seconds": 1.0195,
+  "status": "passed",
+  "details": []
+}

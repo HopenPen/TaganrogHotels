@@ -1,0 +1,10 @@
+{
+  "id": "I12",
+  "procedure": "test_application.IntegrationTests.test_i12_cancellation",
+  "title": "I12 Повторная отмена освобождает номер и не дублирует событие.",
+  "started": "2026-12-21T00:27:25.997+03:00",
+  "finished": "2026-12-21T00:27:26.707+03:00",
+  "seconds": 0.7106,
+  "status": "passed",
+  "details": []
+}

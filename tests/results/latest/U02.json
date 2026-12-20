@@ -1,0 +1,10 @@
+{
+  "id": "U02",
+  "procedure": "test_application.UnitTests.test_u02_trip_invalid",
+  "title": "U02 Отклонение прошлого, 0/-1/367 ночей и 0/101 гостей.",
+  "started": "2026-12-21T00:27:30.569+03:00",
+  "finished": "2026-12-21T00:27:30.570+03:00",
+  "seconds": 0.0006,
+  "status": "passed",
+  "details": []
+}

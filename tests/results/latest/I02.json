@@ -1,0 +1,10 @@
+{
+  "id": "I02",
+  "procedure": "test_application.IntegrationTests.test_i02_auth_invalid",
+  "title": "I02 Ошибки регистрации, повтор почты и неверный пароль.",
+  "started": "2026-12-21T00:27:19.353+03:00",
+  "finished": "2026-12-21T00:27:20.204+03:00",
+  "seconds": 0.8497,
+  "status": "passed",
+  "details": []
+}

@@ -1,0 +1,41 @@
+test_i01_auth_lifecycle (test_application.IntegrationTests.test_i01_auth_lifecycle)
+I01 Регистрация, вход, профиль, выход и прекращение сессии. ... ok
+test_i02_auth_invalid (test_application.IntegrationTests.test_i02_auth_invalid)
+I02 Ошибки регистрации, повтор почты и неверный пароль. ... ok
+test_i03_catalog_filters (test_application.IntegrationTests.test_i03_catalog_filters)
+I03 Фильтры поиска, точная граница цены и пустая выдача. ... ok
+test_i04_quote (test_application.IntegrationTests.test_i04_quote)
+I04 Котировка двух ночей и срок бесплатной отмены по Москве. ... ok
+test_i05_quote_invalid (test_application.IntegrationTests.test_i05_quote_invalid)
+I05 Котировка отклоняет лишнего гостя, неверные даты и ID. ... ok
+test_i06_comparison (test_application.IntegrationTests.test_i06_comparison)
+I06 Сравнение общей цены, приоритетов и неизвестной парковки. ... ok
+test_i07_comparison_stale (test_application.IntegrationTests.test_i07_comparison_stale)
+I07 Устаревший выбор не подменяется; отсутствующая гостиница — 404. ... ok
+test_i08_booking_idempotent (test_application.IntegrationTests.test_i08_booking_idempotent)
+I08 Создание и точный повтор сохраняют одну бронь и условия. ... ok
+test_i09_booking_changed (test_application.IntegrationTests.test_i09_booking_changed)
+I09 Несогласованная цена и изменённый повтор не меняют базу. ... ok
+test_i10_booking_intervals (test_application.IntegrationTests.test_i10_booking_intervals)
+I10 Пересечение запрещено, заезд в день выезда разрешён. ... ok
+test_i11_booking_concurrent (test_application.IntegrationTests.test_i11_booking_concurrent)
+I11 Два параллельных запроса: одна бронь и один конфликт. ... ok
+test_i12_cancellation (test_application.IntegrationTests.test_i12_cancellation)
+I12 Повторная отмена освобождает номер и не дублирует событие. ... ok
+test_i13_permissions (test_application.IntegrationTests.test_i13_permissions)
+I13 Чужая бронь и гостиница, служебный доступ и CSRF. ... ok
+test_i14_occupancy (test_application.IntegrationTests.test_i14_occupancy)
+I14 Загрузка учитывает подтверждённые ночи, закрытия и нулевой фонд. ... ok
+test_u01_trip_boundaries (test_application.UnitTests.test_u01_trip_boundaries)
+U01 Допустимые границы поездки: сегодня, 1/366 ночей, 1/100 гостей. ... ok
+test_u02_trip_invalid (test_application.UnitTests.test_u02_trip_invalid)
+U02 Отклонение прошлого, 0/-1/367 ночей и 0/101 гостей. ... ok
+test_u03_comparison_selection (test_application.UnitTests.test_u03_comparison_selection)
+U03 Границы 2/5 гостиниц, дубли, неверные ID и приоритеты. ... ok
+test_u04_distance (test_application.UnitTests.test_u04_distance)
+U04 Расстояние: ноль, четверть экватора, антиподы, нет координат. ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 12.310s
+
+OK

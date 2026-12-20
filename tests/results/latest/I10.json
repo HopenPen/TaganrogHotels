@@ -1,0 +1,10 @@
+{
+  "id": "I10",
+  "procedure": "test_application.IntegrationTests.test_i10_booking_intervals",
+  "title": "I10 Пересечение запрещено, заезд в день выезда разрешён.",
+  "started": "2026-12-21T00:27:24.344+03:00",
+  "finished": "2026-12-21T00:27:25.067+03:00",
+  "seconds": 0.7227,
+  "status": "passed",
+  "details": []
+}

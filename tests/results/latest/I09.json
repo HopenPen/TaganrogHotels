@@ -1,0 +1,10 @@
+{
+  "id": "I09",
+  "procedure": "test_application.IntegrationTests.test_i09_booking_changed",
+  "title": "I09 Несогласованная цена и изменённый повтор не меняют базу.",
+  "started": "2026-12-21T00:27:23.777+03:00",
+  "finished": "2026-12-21T00:27:24.344+03:00",
+  "seconds": 0.5667,
+  "status": "passed",
+  "details": []
+}

@@ -1,0 +1,193 @@
+{
+  "finished": "2026-12-21T00:27:30.574+03:00",
+  "python": "3.11.9",
+  "postgresql": "postgres (PostgreSQL) 17.2",
+  "fastapi": "0.115.12",
+  "httpx": "0.29.0",
+  "pydantic": "2.14.4",
+  "sqlalchemy": "2.0.46",
+  "tests": 18,
+  "successful": true,
+  "protocols": [
+    {
+      "id": "I01",
+      "procedure": "test_application.IntegrationTests.test_i01_auth_lifecycle",
+      "title": "I01 Регистрация, вход, профиль, выход и прекращение сессии.",
+      "started": "2026-12-21T00:27:18.334+03:00",
+      "finished": "2026-12-21T00:27:19.353+03:00",
+      "seconds": 1.0195,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I02",
+      "procedure": "test_application.IntegrationTests.test_i02_auth_invalid",
+      "title": "I02 Ошибки регистрации, повтор почты и неверный пароль.",
+      "started": "2026-12-21T00:27:19.353+03:00",
+      "finished": "2026-12-21T00:27:20.204+03:00",
+      "seconds": 0.8497,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I03",
+      "procedure": "test_application.IntegrationTests.test_i03_catalog_filters",
+      "title": "I03 Фильтры поиска, точная граница цены и пустая выдача.",
+      "started": "2026-12-21T00:27:20.204+03:00",
+      "finished": "2026-12-21T00:27:20.751+03:00",
+      "seconds": 0.5468,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I04",
+      "procedure": "test_application.IntegrationTests.test_i04_quote",
+      "title": "I04 Котировка двух ночей и срок бесплатной отмены по Москве.",
+      "started": "2026-12-21T00:27:20.751+03:00",
+      "finished": "2026-12-21T00:27:21.396+03:00",
+      "seconds": 0.6459,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I05",
+      "procedure": "test_application.IntegrationTests.test_i05_quote_invalid",
+      "title": "I05 Котировка отклоняет лишнего гостя, неверные даты и ID.",
+      "started": "2026-12-21T00:27:21.397+03:00",
+      "finished": "2026-12-21T00:27:21.889+03:00",
+      "seconds": 0.4927,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I06",
+      "procedure": "test_application.IntegrationTests.test_i06_comparison",
+      "title": "I06 Сравнение общей цены, приоритетов и неизвестной парковки.",
+      "started": "2026-12-21T00:27:21.890+03:00",
+      "finished": "2026-12-21T00:27:22.466+03:00",
+      "seconds": 0.5767,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I07",
+      "procedure": "test_application.IntegrationTests.test_i07_comparison_stale",
+      "title": "I07 Устаревший выбор не подменяется; отсутствующая гостиница — 404.",
+      "started": "2026-12-21T00:27:22.466+03:00",
+      "finished": "2026-12-21T00:27:23.149+03:00",
+      "seconds": 0.6831,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I08",
+      "procedure": "test_application.IntegrationTests.test_i08_booking_idempotent",
+      "title": "I08 Создание и точный повтор сохраняют одну бронь и условия.",
+      "started": "2026-12-21T00:27:23.149+03:00",
+      "finished": "2026-12-21T00:27:23.777+03:00",
+      "seconds": 0.6278,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I09",
+      "procedure": "test_application.IntegrationTests.test_i09_booking_changed",
+      "title": "I09 Несогласованная цена и изменённый повтор не меняют базу.",
+      "started": "2026-12-21T00:27:23.777+03:00",
+      "finished": "2026-12-21T00:27:24.344+03:00",
+      "seconds": 0.5667,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I10",
+      "procedure": "test_application.IntegrationTests.test_i10_booking_intervals",
+      "title": "I10 Пересечение запрещено, заезд в день выезда разрешён.",
+      "started": "2026-12-21T00:27:24.344+03:00",
+      "finished": "2026-12-21T00:27:25.067+03:00",
+      "seconds": 0.7227,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I11",
+      "procedure": "test_application.IntegrationTests.test_i11_booking_concurrent",
+      "title": "I11 Два параллельных запроса: одна бронь и один конфликт.",
+      "started": "2026-12-21T00:27:25.067+03:00",
+      "finished": "2026-12-21T00:27:25.997+03:00",
+      "seconds": 0.9303,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I12",
+      "procedure": "test_application.IntegrationTests.test_i12_cancellation",
+      "title": "I12 Повторная отмена освобождает номер и не дублирует событие.",
+      "started": "2026-12-21T00:27:25.997+03:00",
+      "finished": "2026-12-21T00:27:26.707+03:00",
+      "seconds": 0.7106,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I13",
+      "procedure": "test_application.IntegrationTests.test_i13_permissions",
+      "title": "I13 Чужая бронь и гостиница, служебный доступ и CSRF.",
+      "started": "2026-12-21T00:27:26.707+03:00",
+      "finished": "2026-12-21T00:27:28.081+03:00",
+      "seconds": 1.3736,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "I14",
+      "procedure": "test_application.IntegrationTests.test_i14_occupancy",
+      "title": "I14 Загрузка учитывает подтверждённые ночи, закрытия и нулевой фонд.",
+      "started": "2026-12-21T00:27:28.082+03:00",
+      "finished": "2026-12-21T00:27:30.568+03:00",
+      "seconds": 2.4862,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "U01",
+      "procedure": "test_application.UnitTests.test_u01_trip_boundaries",
+      "title": "U01 Допустимые границы поездки: сегодня, 1/366 ночей, 1/100 гостей.",
+      "started": "2026-12-21T00:27:30.569+03:00",
+      "finished": "2026-12-21T00:27:30.569+03:00",
+      "seconds": 0.0003,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "U02",
+      "procedure": "test_application.UnitTests.test_u02_trip_invalid",
+      "title": "U02 Отклонение прошлого, 0/-1/367 ночей и 0/101 гостей.",
+      "started": "2026-12-21T00:27:30.569+03:00",
+      "finished": "2026-12-21T00:27:30.570+03:00",
+      "seconds": 0.0006,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "U03",
+      "procedure": "test_application.UnitTests.test_u03_comparison_selection",
+      "title": "U03 Границы 2/5 гостиниц, дубли, неверные ID и приоритеты.",
+      "started": "2026-12-21T00:27:30.570+03:00",
+      "finished": "2026-12-21T00:27:30.570+03:00",
+      "seconds": 0.0006,
+      "status": "passed",
+      "details": []
+    },
+    {
+      "id": "U04",
+      "procedure": "test_application.UnitTests.test_u04_distance",
+      "title": "U04 Расстояние: ноль, четверть экватора, антиподы, нет координат.",
+      "started": "2026-12-21T00:27:30.571+03:00",
+      "finished": "2026-12-21T00:27:30.571+03:00",
+      "seconds": 0.0002,
+      "status": "passed",
+      "details": []
+    }
+  ]
+}

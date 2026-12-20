@@ -1,0 +1,10 @@
+{
+  "id": "I07",
+  "procedure": "test_application.IntegrationTests.test_i07_comparison_stale",
+  "title": "I07 Устаревший выбор не подменяется; отсутствующая гостиница — 404.",
+  "started": "2026-12-21T00:27:22.466+03:00",
+  "finished": "2026-12-21T00:27:23.149+03:00",
+  "seconds": 0.6831,
+  "status": "passed",
+  "details": []
+}

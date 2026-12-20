@@ -1,0 +1,10 @@
+{
+  "id": "I13",
+  "procedure": "test_application.IntegrationTests.test_i13_permissions",
+  "title": "I13 Чужая бронь и гостиница, служебный доступ и CSRF.",
+  "started": "2026-12-21T00:27:26.707+03:00",
+  "finished": "2026-12-21T00:27:28.081+03:00",
+  "seconds": 1.3736,
+  "status": "passed",
+  "details": []
+}

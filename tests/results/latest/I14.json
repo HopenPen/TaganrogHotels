@@ -1,0 +1,10 @@
+{
+  "id": "I14",
+  "procedure": "test_application.IntegrationTests.test_i14_occupancy",
+  "title": "I14 Загрузка учитывает подтверждённые ночи, закрытия и нулевой фонд.",
+  "started": "2026-12-21T00:27:28.082+03:00",
+  "finished": "2026-12-21T00:27:30.568+03:00",
+  "seconds": 2.4862,
+  "status": "passed",
+  "details": []
+}
